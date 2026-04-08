@@ -35,7 +35,7 @@ class MenuActivity : AppCompatActivity() {
 
         // 🔷 Кнопки (поки просто Toast)
         btnList1.setOnClickListener {
-            Toast.makeText(this, "Список 1", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, ProductListActivity::class.java))
         }
 
         btnList2.setOnClickListener {

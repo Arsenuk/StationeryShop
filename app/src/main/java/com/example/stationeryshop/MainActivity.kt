@@ -18,7 +18,7 @@ class MainActivity : AppCompatActivity() {
         if (pref.isAuthorized()) {
             startActivity(Intent(this, MenuActivity::class.java))
         } else {
-            startActivity(Intent(this, RegisterActivity::class.java))
+            startActivity(Intent(this, LoginActivity::class.java))
         }
 
         finish()
