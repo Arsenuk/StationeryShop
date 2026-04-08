@@ -6,12 +6,14 @@ import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 import com.example.stationeryshop.R
 import com.example.stationeryshop.utils.PrefManager
+import com.example.stationeryshop.data.User
 import java.util.*
 import android.content.Intent
 
 class RegisterActivity : AppCompatActivity() {
 
     private lateinit var pref: PrefManager
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -82,8 +84,8 @@ class RegisterActivity : AppCompatActivity() {
             }
 
 
-            pref.saveUser(firstName, lastName, birthDate, email, login, password)
-
+            val user = User(firstName, lastName, birthDate, email, login, password)
+            pref.saveUser(user)
 
             pref.setAuthorized(true)
 
@@ -94,4 +96,5 @@ class RegisterActivity : AppCompatActivity() {
             finish()
         }
     }
+
 }

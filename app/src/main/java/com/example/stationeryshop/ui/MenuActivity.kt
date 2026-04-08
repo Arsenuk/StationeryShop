@@ -11,6 +11,7 @@ import com.example.stationeryshop.utils.PrefManager
 class MenuActivity : AppCompatActivity() {
 
     private lateinit var pref: PrefManager
+    private lateinit var tvWelcome: TextView
 
     @SuppressLint("MissingInflatedId")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -19,20 +20,11 @@ class MenuActivity : AppCompatActivity() {
 
         pref = PrefManager(this)
 
-        val tvWelcome = findViewById<TextView>(R.id.tvWelcome)
+        tvWelcome = findViewById(R.id.tvWelcome)
         val btnList1 = findViewById<Button>(R.id.btnList1)
         val btnList2 = findViewById<Button>(R.id.btnList2)
         val btnProfile = findViewById<Button>(R.id.btnProfile)
         val btnLogout = findViewById<Button>(R.id.btnLogout)
-
-
-        val firstName = getSharedPreferences("user_prefs", MODE_PRIVATE)
-            .getString("firstName", "")
-        val lastName = getSharedPreferences("user_prefs", MODE_PRIVATE)
-            .getString("lastName", "")
-
-        tvWelcome.text = "Привіт, $firstName $lastName!"
-
 
         btnList1.setOnClickListener {
             startActivity(Intent(this, ProductListActivity::class.java))
@@ -43,15 +35,27 @@ class MenuActivity : AppCompatActivity() {
         }
 
         btnProfile.setOnClickListener {
-            Toast.makeText(this, "Профіль", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, ProfileActivity::class.java))
         }
 
-        // 🔴 Logout
         btnLogout.setOnClickListener {
             pref.setAuthorized(false)
 
             startActivity(Intent(this, LoginActivity::class.java))
             finish()
         }
+    }
+
+    //  ОНОВЛЕННЯ ПІСЛЯ ПОВЕРНЕННЯ З PROFILE
+    override fun onResume() {
+        super.onResume()
+        updateWelcomeText()
+    }
+
+    private fun updateWelcomeText() {
+        val firstName = pref.getFirstName()
+        val lastName = pref.getLastName()
+
+        tvWelcome.text = "Привіт, $firstName $lastName!"
     }
 }
