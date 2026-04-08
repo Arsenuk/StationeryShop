@@ -21,6 +21,12 @@ class LoginActivity : AppCompatActivity() {
         val etPassword = findViewById<EditText>(R.id.etPassword)
         val btnLogin = findViewById<Button>(R.id.btnLogin)
 
+        val tvGoRegister = findViewById<TextView>(R.id.tvGoRegister)
+
+        tvGoRegister.setOnClickListener {
+            startActivity(Intent(this, RegisterActivity::class.java))
+        }
+
         btnLogin.setOnClickListener {
 
             val login = etLogin.text.toString()

@@ -19,6 +19,12 @@ class RegisterActivity : AppCompatActivity() {
 
         pref = PrefManager(this)
 
+        val tvGoLogin = findViewById<TextView>(R.id.tvGoLogin)
+
+        tvGoLogin.setOnClickListener {
+            startActivity(Intent(this, LoginActivity::class.java))
+        }
+
         val etFirstName = findViewById<EditText>(R.id.etFirstName)
         val etLastName = findViewById<EditText>(R.id.etLastName)
         val etBirthDate = findViewById<EditText>(R.id.etBirthDate)
