@@ -51,7 +51,7 @@ class RegisterActivity : AppCompatActivity() {
             val password = etPassword.text.toString()
             val repeatPassword = etRepeatPassword.text.toString()
 
-            // 🔴 Валідація
+            //  Валідація
             if (firstName.isEmpty() || lastName.isEmpty() ||
                 birthDate.isEmpty() || email.isEmpty() ||
                 login.isEmpty() || password.isEmpty()

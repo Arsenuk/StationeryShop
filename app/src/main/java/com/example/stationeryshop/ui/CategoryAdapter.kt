@@ -28,7 +28,7 @@ class CategoryAdapter(
 
         holder.name.text = category.name
 
-        // 🔥 клік → AlertDialog
+
         holder.itemView.setOnClickListener {
             AlertDialog.Builder(holder.itemView.context)
                 .setTitle(category.name)

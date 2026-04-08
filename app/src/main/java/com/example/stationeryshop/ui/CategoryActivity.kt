@@ -18,7 +18,7 @@ class CategoryActivity : AppCompatActivity() {
 
         val recycler = findViewById<RecyclerView>(R.id.recyclerViewCategories)
 
-        // 🔹 наповнення списку
+
         list.add(Category("Ручки", "Інструмент для письма. Бувають гелеві, кулькові, пір'яні."))
         list.add(Category("Олівці", "Графітові або кольорові інструменти для малювання і письма."))
         list.add(Category("Зошити", "Паперові вироби для навчання та записів."))

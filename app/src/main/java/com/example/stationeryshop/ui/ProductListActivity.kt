@@ -28,7 +28,7 @@ class ProductListActivity : AppCompatActivity() {
         val recycler = findViewById<RecyclerView>(R.id.recyclerView)
         val btnAdd = findViewById<Button>(R.id.btnAdd)
 
-        // 🔹 завантаження даних
+
         loadProducts()
 
         adapter = ProductAdapter(list)
@@ -36,7 +36,7 @@ class ProductListActivity : AppCompatActivity() {
         recycler.layoutManager = LinearLayoutManager(this)
         recycler.adapter = adapter
 
-        // 🔹 додавання товару
+
         btnAdd.setOnClickListener {
             val input = EditText(this)
 
@@ -57,7 +57,7 @@ class ProductListActivity : AppCompatActivity() {
         }
     }
 
-    // 🔹 завантаження списку
+
     private fun loadProducts() {
         val json = prefs.getString(PREF_KEY, null)
 
@@ -81,7 +81,7 @@ class ProductListActivity : AppCompatActivity() {
         }
     }
 
-    // 🔹 збереження списку
+
     private fun saveProducts() {
         val array = JSONArray()
 
@@ -94,7 +94,7 @@ class ProductListActivity : AppCompatActivity() {
             .apply()
     }
 
-    // 🔹 автоматичне збереження при виході
+
     override fun onPause() {
         super.onPause()
         saveProducts()

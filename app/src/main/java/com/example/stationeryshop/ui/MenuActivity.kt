@@ -25,7 +25,7 @@ class MenuActivity : AppCompatActivity() {
         val btnProfile = findViewById<Button>(R.id.btnProfile)
         val btnLogout = findViewById<Button>(R.id.btnLogout)
 
-        // 🔷 Вітання
+
         val firstName = getSharedPreferences("user_prefs", MODE_PRIVATE)
             .getString("firstName", "")
         val lastName = getSharedPreferences("user_prefs", MODE_PRIVATE)
@@ -33,7 +33,7 @@ class MenuActivity : AppCompatActivity() {
 
         tvWelcome.text = "Привіт, $firstName $lastName!"
 
-        // 🔷 Кнопки (поки просто Toast)
+
         btnList1.setOnClickListener {
             startActivity(Intent(this, ProductListActivity::class.java))
         }

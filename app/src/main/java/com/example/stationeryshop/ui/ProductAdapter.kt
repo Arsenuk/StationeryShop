@@ -29,13 +29,13 @@ class ProductAdapter(
         val product = list[position]
         holder.tvName.text = product.name
 
-        // 🔴 Видалення
+
         holder.btnDelete.setOnClickListener {
             list.removeAt(position)
             notifyDataSetChanged()
         }
 
-        // 🔴 Редагування
+
         holder.itemView.setOnClickListener {
             val input = EditText(holder.itemView.context)
             input.setText(product.name)
