@@ -7,6 +7,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.example.stationeryshop.R
 import com.example.stationeryshop.utils.PrefManager
 import java.util.*
+import android.content.Intent
 
 class RegisterActivity : AppCompatActivity() {
 
@@ -77,7 +78,13 @@ class RegisterActivity : AppCompatActivity() {
             // 💾 Збереження
             pref.saveUser(firstName, lastName, birthDate, email, login, password)
 
+// 🔑 одразу авторизуємо
+            pref.setAuthorized(true)
+
             Toast.makeText(this, "Успішна реєстрація", Toast.LENGTH_SHORT).show()
+
+// 🚀 перехід в меню
+            startActivity(Intent(this, MenuActivity::class.java))
             finish()
         }
     }
