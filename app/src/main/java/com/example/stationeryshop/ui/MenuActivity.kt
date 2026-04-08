@@ -39,7 +39,7 @@ class MenuActivity : AppCompatActivity() {
         }
 
         btnList2.setOnClickListener {
-            Toast.makeText(this, "Список 2", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, CategoryActivity::class.java))
         }
 
         btnProfile.setOnClickListener {
