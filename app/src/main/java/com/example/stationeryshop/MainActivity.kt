@@ -15,8 +15,6 @@ class MainActivity : AppCompatActivity() {
 
         val pref = PrefManager(this)
 
-//        pref.setAuthorized(false)
-
         if (pref.isAuthorized()) {
             startActivity(Intent(this, MenuActivity::class.java))
         } else {

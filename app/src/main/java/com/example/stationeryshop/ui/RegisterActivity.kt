@@ -75,15 +75,15 @@ class RegisterActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            // 💾 Збереження
+
             pref.saveUser(firstName, lastName, birthDate, email, login, password)
 
-// 🔑 одразу авторизуємо
+
             pref.setAuthorized(true)
 
             Toast.makeText(this, "Успішна реєстрація", Toast.LENGTH_SHORT).show()
 
-// 🚀 перехід в меню
+
             startActivity(Intent(this, MenuActivity::class.java))
             finish()
         }
